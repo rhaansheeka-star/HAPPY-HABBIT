@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F4F9EF" />
+    <meta name="description" content="A gentle personal care companion for tracking habits, activities, and daily wellbeing." />
+    <title>Happy Habit — Personal care, your way</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <meta name="google-site-verification" content="VAwV_eXrA1TPk74vwC4BTzQEUyVzJRUk9en_j4w7J-E" />
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Happy Habit home" data-tab-link="Homepage">
+          <img src="icon.svg" alt="" />
+          <span class="brand-copy"><strong>Happy Habit</strong><small>Small Habits. Big Changes.</small></span>
+        </a>
+        <nav class="tabs" aria-label="Main navigation">
+          <button class="tab-button is-active" type="button" data-tab="Homepage" aria-current="page">Homepage</button>
+          <button class="tab-button" type="button" data-tab="Dashboard">Dashboard</button>
+          <button class="tab-button" type="button" data-tab="Activities">Activities</button>
+          <button class="tab-button" type="button" data-tab="My Profile">My Profile</button>
+        </nav>
+        <button class="avatar-button" type="button" data-tab-link="My Profile" aria-label="Open My Profile" id="header-avatar">R</button>
+      </header>
+
+      <main id="main-content">
+        <section class="page is-visible" id="page-homepage" aria-labelledby="home-title">
+          <div class="welcome-row">
+            <div class="welcome-copy">
+              <p class="eyebrow" id="today-date"></p>
+              <p class="greeting" id="greeting"></p>
+              <h1 id="home-title">A little care goes<br /><span>a long way.</span></h1>
+              <p class="intro">Make space for yourself today. Small moments add up.</p>
+            </div>
+            <div class="daily-ring" id="daily-ring" role="progressbar" aria-label="Daily progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div><strong id="daily-percent">0%</strong><span>today</span></div></div>
+          </div>
+
+          <div class="home-grid">
+            <article class="card today-card">
+              <div class="card-heading"><div><p class="eyebrow">YOUR DAY, YOUR PACE</p><h2>Today’s goals</h2></div><span class="soft-icon" aria-hidden="true">✦</span></div>
+              <p class="muted">A few gentle reminders for your wellbeing.</p>
+              <div class="checkin-list" id="home-goals"></div>
+              <button class="text-link" type="button" data-tab-link="Activities">See all activities <span aria-hidden="true">→</span></button>
+            </article>
+            <article class="card hydration-card">
+              <div class="card-heading"><div><p class="eyebrow">A MOMENT TO RESET</p><h2>Water tracker</h2></div><span class="water-icon" aria-hidden="true">◉</span></div>
+              <p class="muted">Keep a gentle eye on your hydration.</p>
+              <div class="water-count"><strong id="water-count">0</strong><span> / 8 glasses</span></div>
+              <div class="progress-track" role="progressbar" aria-label="Water glasses" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="water-progress"><span></span></div>
+              <button class="dark-button water-button" id="add-water" type="button">＋ Add a glass</button>
+              <p class="tiny-note" id="water-reminder">A sip of water is a lovely place to start.</p>
+            </article>
+            <article class="card mood-card">
+              <div class="card-heading"><div><p class="eyebrow">CHECK IN WITH YOURSELF</p><h2>How are you feeling?</h2></div></div>
+              <div class="mood-options" id="mood-options" aria-label="Choose your mood"></div>
+              <p class="tiny-note" id="mood-feedback">Every feeling is welcome here.</p>
+            </article>
+            <article class="card challenge-card">
+              <div class="card-heading"><div><p class="eyebrow">TODAY’S LITTLE CHALLENGE</p><h2 id="challenge-title">Make room to recharge</h2></div><span class="soft-icon">✿</span></div>
+              <p class="muted" id="challenge-description">Take five minutes away from your screen and stretch or step outside.</p>
+              <button class="outline-button" type="button" data-complete="challenge" id="challenge-button">I did this</button>
+            </article>
+            <article class="quote-card" id="daily-quote"><span class="quote-mark" aria-hidden="true">“</span><p></p><span class="quote-credit">A NOTE TO YOURSELF</span><span class="quote-sparkle" aria-hidden="true">✳</span></article>
+            <article class="card home-widget">
+              <div class="card-heading"><div><p class="eyebrow">A SOFTER EVENING</p><h2>Sleep reminder</h2></div><span class="soft-icon">☾</span></div>
+              <p class="muted">A calm wind-down can make tomorrow feel lighter.</p>
+              <label class="inline-setting">Remind me at <input type="time" id="sleep-time" value="21:30" /></label>
+              <p class="tiny-note" id="sleep-message">Your reminder is set for 9:30 PM.</p>
+            </article>
+            <article class="card home-widget">
+              <div class="card-heading"><div><p class="eyebrow">YOU’RE SHOWING UP</p><h2>Your streak</h2></div><span class="stat-icon peach">✦</span></div>
+              <div class="large-stat"><strong id="streak-count">0</strong><span>day streak</span></div>
+              <p class="tiny-note">Consistency is built one kind moment at a time.</p>
+            </article>
+            <article class="card home-widget notes-widget">
+              <div class="card-heading"><div><p class="eyebrow">SAVE A THOUGHT</p><h2>Quick notes</h2></div><span class="soft-icon">✎</span></div>
+              <textarea id="quick-note" rows="3" placeholder="A thought, an idea, a reminder…"></textarea>
+              <p class="tiny-note" id="note-status" aria-live="polite">Notes are saved in this browser.</p>
+            </article>
+            <article class="card home-widget focus-widget">
+              <div class="card-heading"><div><p class="eyebrow">A LITTLE FOCUS</p><h2>Focus timer</h2></div><span class="soft-icon">◷</span></div>
+              <div class="timer-display" id="timer-display">25:00</div>
+              <div class="timer-controls"><button class="dark-button" id="timer-start" type="button">Start focus</button><button class="outline-button" id="timer-reset" type="button">Reset</button></div>
+              <p class="tiny-note">A gentle 25-minute focus session.</p>
+            </article>
+            <article class="card home-widget">
+              <div class="card-heading"><div><p class="eyebrow">YOUR TOP THREE</p><h2>Today’s priorities</h2></div><span class="soft-icon">↗</span></div>
+              <div class="priority-list" id="priority-list"></div>
+            </article>
+            <article class="card home-widget">
+              <div class="card-heading"><div><p class="eyebrow">LOOKING AHEAD</p><h2>Upcoming</h2></div><span class="soft-icon">▦</span></div>
+              <div class="event-row"><span class="event-date">TODAY</span><span><strong>Evening wind-down</strong><small>9:30 PM · Make time for rest</small></span></div>
+              <div class="event-row"><span class="event-date">TOMORROW</span><span><strong>A fresh start</strong><small>Morning check-in · 8:00 AM</small></span></div>
+            </article>
+            <article class="card tip-card"><p class="eyebrow">SELF-CARE TIP</p><h2>Small pauses count.</h2><p class="muted">Try taking three slow breaths between tasks. You don’t need to earn a break.</p></article>
+            <article class="card tip-card health-tip"><p class="eyebrow">HEALTH TIP</p><h2>Let daylight in.</h2><p class="muted">A little natural light during the day can support a healthy sleep rhythm.</p></article>
+            <article class="card home-widget gratitude-widget">
+              <div class="card-heading"><div><p class="eyebrow">NOTICE THE GOOD</p><h2>Gratitude prompt</h2></div><span class="soft-icon">♡</span></div>
+              <label for="gratitude-entry" class="muted">What’s one small thing you’re grateful for today?</label>
+              <input id="gratitude-entry" type="text" placeholder="Write a little something…" />
+              <button class="outline-button save-gratitude" type="button">Save reflection</button>
+            </article>
+            <article class="card home-widget">
+              <div class="card-heading"><div><p class="eyebrow">GROW AT YOUR PACE</p><h2>Reading reminder</h2></div><span class="soft-icon">▤</span></div>
+              <p class="muted">A few pages still count. Make a little space for reading today.</p>
+              <button class="outline-button" type="button" data-tab="Activities">Log reading</button>
+            </article>
+            <article class="card home-widget checklist-widget">
+              <div class="card-heading"><div><p class="eyebrow">START GENTLY</p><h2>Morning checklist</h2></div><span class="soft-icon">☀</span></div>
+              <label class="mini-check"><input type="checkbox" data-checklist="morning-water" /><span>Have a glass of water</span></label>
+              <label class="mini-check"><input type="checkbox" data-checklist="morning-stretch" /><span>Stretch and take a breath</span></label>
+              <label class="mini-check"><input type="checkbox" data-checklist="morning-intention" /><span>Set one intention</span></label>
+            </article>
+            <article class="card home-widget checklist-widget">
+              <div class="card-heading"><div><p class="eyebrow">WIND DOWN</p><h2>Evening checklist</h2></div><span class="soft-icon">☾</span></div>
+              <label class="mini-check"><input type="checkbox" data-checklist="evening-screen" /><span>Put screens aside</span></label>
+              <label class="mini-check"><input type="checkbox" data-checklist="evening-gratitude" /><span>Notice one good thing</span></label>
+              <label class="mini-check"><input type="checkbox" data-checklist="evening-prepare" /><span>Prepare for tomorrow</span></label>
+            </article>
+            <article class="card home-widget quick-links-widget">
+              <div class="card-heading"><div><p class="eyebrow">JUMP RIGHT IN</p><h2>Quick access</h2></div></div>
+              <div class="quick-links"><button type="button" data-tab="Activities">＋ Log activity</button><button type="button" data-tab="Dashboard">↗ View progress</button><button type="button" data-tab="My Profile">♡ Edit profile</button></div>
+            </article>
+            <article class="card home-widget">
+              <div class="card-heading"><div><p class="eyebrow">LITTLE WINS</p><h2>Recent activity</h2></div></div>
+              <div id="recent-activity" class="recent-activity muted">Your completed check-ins will appear here.</div>
+            </article>
+            <article class="card achievement-card">
+              <span class="achievement-icon">✧</span><div><p class="eyebrow">A MOMENT WORTH CELEBRATING</p><h2 id="achievement-title">Your journey starts here</h2><p class="muted" id="achievement-copy">Complete a check-in to earn your first little win.</p></div>
+            </article>
+            <article class="card daily-summary">
+              <div class="card-heading"><div><p class="eyebrow">WRAPPING UP THE DAY</p><h2>Daily summary</h2></div></div>
+              <div class="summary-metrics"><span><strong id="summary-goals">0</strong> goals</span><span><strong id="summary-water">0</strong> glasses</span><span><strong id="summary-mood">—</strong> mood</span></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="page" id="page-dashboard" aria-labelledby="dashboard-title" hidden>
+          <div class="page-heading"><p class="eyebrow">YOUR PERSONAL SPACE</p><h1 id="dashboard-title">Your dashboard</h1><p class="intro">A gentle look at how you’re caring for yourself.</p></div>
+          <div class="overview-grid">
+            <article class="card overview-card"><div class="card-heading"><div><p class="eyebrow">LAST 7 DAYS</p><h2>Weekly progress</h2></div><span class="muted" id="weekly-rating">Getting started</span></div>
+              <div class="overview-content"><div class="progress-ring" id="weekly-ring"><div><strong id="weekly-percent">0%</strong><span>complete</span></div></div><div class="overview-stats"><p><strong id="weekly-habits">0</strong><span>habits checked in</span></p><p><strong id="weekly-goals">0</strong><span>goals completed</span></p><p><strong id="weekly-consistency">0%</strong><span>daily consistency</span></p></div></div>
+              <div class="comparison-row"><span>vs. previous week</span><strong id="weekly-comparison">—</strong></div><div class="mini-chart" id="weekly-chart" aria-label="Weekly daily progress chart"></div>
+            </article>
+            <article class="card overview-card"><div class="card-heading"><div><p class="eyebrow">THIS MONTH</p><h2>Monthly progress</h2></div><button class="text-link" type="button" id="calendar-toggle" aria-expanded="false">Show calendar</button></div>
+              <div class="monthly-metrics"><div><span class="eyebrow">GOALS DONE</span><strong id="monthly-done">0</strong></div><div><span class="eyebrow">MISSED DAYS</span><strong id="monthly-missed">0</strong></div><div><span class="eyebrow">GROWTH</span><strong id="monthly-growth">0%</strong></div></div>
+              <p class="muted" id="monthly-trend">Your monthly trends will grow as you log activities.</p>
+              <div class="calendar-wrap" id="calendar-wrap" hidden><div class="calendar-heading" id="calendar-heading"></div><div class="calendar-grid" id="calendar-grid"></div></div>
+            </article>
+          </div>
+          <article class="card year-card"><div class="card-heading"><div><p class="eyebrow">YOUR YEAR, IN MOMENTS</p><h2>Yearly progress</h2></div><span class="soft-icon">✧</span></div>
+            <div class="year-metrics"><div><span class="eyebrow">MILESTONES</span><strong id="year-milestones">0</strong></div><div><span class="eyebrow">LONGEST STREAK</span><strong id="year-streak">0 days</strong></div><div><span class="eyebrow">MOST ACTIVE MONTH</span><strong id="year-best-month">—</strong></div><div><span class="eyebrow">WELLNESS SCORE</span><strong id="year-score">0</strong></div></div>
+            <div class="year-chart" id="year-chart" aria-label="Monthly progress chart"></div>
+          </article>
+          <div class="analytics-heading"><p class="eyebrow">YOUR PERSONAL TRENDS</p><h2>Wellness analytics</h2></div>
+          <div class="analytics-grid" id="analytics-grid"></div>
+        </section>
+
+        <section class="page" id="page-activities" aria-labelledby="activities-title" hidden>
+          <div class="page-heading"><p class="eyebrow">MAKE A LITTLE ROOM FOR YOU</p><h1 id="activities-title">Your activities</h1><p class="intro">Track what matters to you. Your entries stay in this browser.</p></div>
+          <div class="activity-toolbar">          <div class="activity-filter" role="group" aria-label="Filter activities"><button class="filter-button is-selected" type="button" data-filter="all">All activities</button><button class="filter-button" type="button" data-filter="wellness">Wellness</button><button class="filter-button" type="button" data-filter="movement">Movement</button><button class="filter-button" type="button" data-filter="learning">Learning</button><button class="filter-button" type="button" data-filter="productivity">Productivity</button></div><p class="muted"><strong id="activity-count">0</strong> entries today</p></div>
+          <div class="activity-catalog" id="activity-catalog"></div>
+        </section>
+
+        <section class="page" id="page-my-profile" aria-labelledby="profile-title" hidden>
+          <div class="page-heading"><p class="eyebrow">A SPACE THAT’S JUST YOURS</p><h1 id="profile-title">My profile</h1><p class="intro">Your care journey is personal. Add only what feels right for you.</p></div>
+          <article class="card profile-card">
+            <div class="profile-top">
+              <label class="profile-avatar upload-avatar" for="avatar-upload"><img id="profile-image" alt="" hidden /><span id="profile-initial">R</span><input id="avatar-upload" type="file" accept="image/*" aria-label="Upload a profile picture" /></label>
+              <div><h2 id="profile-name-display">Rahie</h2><p class="muted" id="profile-handle-display">@rahie · Taking it one day at a time</p></div><span class="profile-sparkle" aria-hidden="true">✳</span>
+            </div>
+            <div class="profile-form" id="profile-form"></div>
+            <div class="profile-progress">
+              <div class="card-heading"><div><p class="eyebrow">YOUR PERSONAL STATS</p><h2>Progress at a glance</h2></div></div>
+              <div class="profile-stat-grid" id="profile-stats"></div>
+            </div>
+            <p class="profile-privacy">Your profile and activity entries are saved locally in this browser. No account or health-device connection is set up.</p>
+          </article>
+        </section>
+      </main>
+      <footer class="footer"><span>Happy Habit</span><span>Small Habits. Big Changes.</span></footer>
+    </div>
+
+    <dialog id="log-dialog" class="log-dialog">
+      <form method="dialog" id="log-form">
+        <button class="dialog-close" value="cancel" aria-label="Close">×</button>
+        <p class="eyebrow">ACTIVITY CHECK-IN</p><h2 id="dialog-title">Log an activity</h2><p class="muted" id="dialog-description"></p>
+        <label id="log-value-label" for="log-value">Amount</label><div class="log-input-row"><input id="log-value" type="number" min="1" step="1" /><span id="log-unit"></span></div>
+        <label for="log-note">Note <span class="muted">(optional)</span></label><textarea id="log-note" rows="2" placeholder="Add a little detail…"></textarea>
+        <div class="dialog-actions"><button class="outline-button" value="cancel">Cancel</button><button class="dark-button" id="save-log" value="save">Save activity</button></div>
+      </form>
+    </dialog>
+  </body>
+</html>
