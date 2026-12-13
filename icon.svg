@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title description">
+  <title id="title">Happy Habit app icon</title>
+  <desc id="description">A joyful wellness figure with a heart and growing leaves inside a soft green and pink circle.</desc>
+  <defs>
+    <linearGradient id="icon-background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF8FC"/>
+      <stop offset=".52" stop-color="#F7F9EE"/>
+      <stop offset="1" stop-color="#E9F6DB"/>
+    </linearGradient>
+    <linearGradient id="icon-leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#B9E78E"/>
+      <stop offset="1" stop-color="#7FC45F"/>
+    </linearGradient>
+    <linearGradient id="icon-petal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFD8E8"/>
+      <stop offset="1" stop-color="#F5AFCB"/>
+    </linearGradient>
+    <filter id="icon-shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#66835D" flood-opacity=".13"/>
+    </filter>
+  </defs>
+  <circle cx="256" cy="256" r="248" fill="url(#icon-background)"/>
+  <circle cx="256" cy="256" r="240" fill="none" stroke="#FFFFFF" stroke-opacity=".9" stroke-width="5"/>
+  <circle cx="256" cy="256" r="188" fill="#FFFFFF" fill-opacity=".72" stroke="#FFFFFF" stroke-opacity=".9" stroke-width="4" filter="url(#icon-shadow)"/>
+
+  <g transform="translate(0 -8)">
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M253 286c-23-31-45-62-73-87" stroke="#76B858" stroke-width="12"/>
+      <path d="M259 286c23-31 45-62 73-87" stroke="#76B858" stroke-width="12"/>
+      <path d="M256 292v78" stroke="#76B858" stroke-width="12"/>
+      <path d="M256 366c-25 9-45 24-60 44M256 366c25 9 45 24 60 44" stroke="#91CC70" stroke-width="10"/>
+    </g>
+    <path d="M183 202c-22-2-37-17-39-41 24-3 44 7 50 27 3-24 19-39 41-43 6 24-5 45-27 54" fill="url(#icon-leaf)"/>
+    <path d="M329 202c22-2 37-17 39-41-24-3-44 7-50 27-3-24-19-39-41-43-6 24 5 45 27 54" fill="url(#icon-leaf)"/>
+    <circle cx="256" cy="143" r="29" fill="#86C65F"/>
+    <path d="M225 201c-10 13-13 31-8 49l11 48 28-22 28 22 11-48c5-18 2-36-8-49-7-10-18-15-31-15s-24 5-31 15Z" fill="#82C35E"/>
+    <path d="M231 296c-11 23-24 43-32 67-3 9 7 14 14 8l43-38 43 38c7 6 17 1 14-8-8-24-21-44-32-67l-25-18-25 18Z" fill="#78B755"/>
+    <path d="M256 239c-10-11-28-6-28 9 0 11 14 21 28 31 14-10 28-20 28-31 0-15-18-20-28-9Z" fill="url(#icon-petal)"/>
+    <path d="M115 242l6 15 15 6-15 6-6 15-6-15-15-6 15-6 6-15Z" fill="#F2B8D0"/>
+    <path d="M396 207l5 12 12 5-12 5-5 12-5-12-12-5 12-5 5-12Z" fill="#9BD27B"/>
+    <circle cx="143" cy="325" r="6" fill="#F4BCD2"/>
+    <circle cx="371" cy="294" r="6" fill="#F4BCD2"/>
+  </g>
+</svg>

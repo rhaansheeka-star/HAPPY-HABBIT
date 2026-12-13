@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title description">
+  <title id="title">Happy Habit — Small Habits. Big Changes.</title>
+  <desc id="description">A circular wellness logo with a growing person, heart, leaves, and sparkles in parrot green, baby pink, and white.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF8FC"/>
+      <stop offset=".52" stop-color="#F7F9EE"/>
+      <stop offset="1" stop-color="#E9F6DB"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".94"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".57"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#B9E78E"/>
+      <stop offset="1" stop-color="#7FC45F"/>
+    </linearGradient>
+    <linearGradient id="petal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFD8E8"/>
+      <stop offset="1" stop-color="#F5AFCB"/>
+    </linearGradient>
+    <filter id="soft-shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#66835D" flood-opacity=".12"/>
+    </filter>
+  </defs>
+  <circle cx="256" cy="256" r="248" fill="url(#background)"/>
+  <circle cx="256" cy="256" r="240" fill="none" stroke="#FFFFFF" stroke-opacity=".86" stroke-width="4"/>
+  <circle cx="256" cy="207" r="124" fill="url(#glass)" stroke="#FFFFFF" stroke-opacity=".9" stroke-width="3" filter="url(#soft-shadow)"/>
+
+  <g transform="translate(0 -18)">
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M253 259c-17-23-33-46-53-66" stroke="#76B858" stroke-width="8"/>
+    <path d="M259 258c17-23 33-46 53-66" stroke="#76B858" stroke-width="8"/>
+    <path d="M256 266v53" stroke="#76B858" stroke-width="8"/>
+    <path d="M256 319c-18 7-33 17-44 31M256 319c18 7 33 17 44 31" stroke="#91CC70" stroke-width="7"/>
+  </g>
+  <path d="M199 198c-15-1-26-12-27-29 17-2 31 5 35 19 2-17 13-27 29-30 4 17-4 32-19 38" fill="url(#leaf)"/>
+  <path d="M313 198c15-1 26-12 27-29-17-2-31 5-35 19-2-17-13-27-29-30-4 17 4 32 19 38" fill="url(#leaf)"/>
+  <circle cx="256" cy="155" r="20" fill="#86C65F"/>
+  <path d="M234 195c-7 9-9 22-6 35l8 35 20-16 20 16 8-35c3-13 1-26-6-35-5-7-13-11-22-11s-17 4-22 11Z" fill="#82C35E"/>
+  <path d="M238 262c-8 16-17 31-23 48-2 6 5 10 10 6l31-27 31 27c5 4 12 0 10-6-6-17-15-32-23-48l-19-13-17 13Z" fill="#78B755"/>
+  <path d="M256 222c-7-8-20-4-20 6 0 8 10 15 20 22 10-7 20-14 20-22 0-10-13-14-20-6Z" fill="url(#petal)"/>
+  <path d="M135 211l4 10 10 4-10 4-4 10-4-10-10-4 10-4 4-10Z" fill="#F2B8D0"/>
+  <path d="M378 183l3 8 8 3-8 3-3 8-3-8-8-3 8-3 3-8Z" fill="#9BD27B"/>
+  <circle cx="156" cy="279" r="4" fill="#F4BCD2"/>
+  <circle cx="359" cy="254" r="4" fill="#F4BCD2"/>
+  </g>
+
+  <text x="256" y="389" text-anchor="middle" fill="#35523B" font-family="Nunito, Manrope, Arial, sans-serif" font-size="46" font-weight="800" letter-spacing="-1.7">Happy Habit</text>
+  <text x="256" y="424" text-anchor="middle" fill="#78946C" font-family="Nunito, DM Sans, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing=".35">Small Habits. Big Changes.</text>
+</svg>
