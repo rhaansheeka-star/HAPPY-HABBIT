@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rhaansheeka-star.github.io/HAPPY-HABBIT/sitemap.xml
